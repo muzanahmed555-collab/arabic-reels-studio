@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ريلز العربي" />
+  <meta name="theme-color" content="#0b0e14" />
+  <title>استوديو ريلز العربي — أخبار واقتباسات</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png" />
+  <link rel="icon" type="image/png" href="./assets/icon-180.png" />
+  <style>
+    @font-face {
+      font-family: 'NotoKufiArabic';
+      src: url('./fonts/NotoKufiArabic-Regular.ttf') format('truetype');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'NotoKufiArabic';
+      src: url('./fonts/NotoKufiArabic-Bold.ttf') format('truetype');
+      font-weight: 700; font-display: swap;
+    }
+    @font-face {
+      font-family: 'NotoSansArabic';
+      src: url('./fonts/NotoSansArabic-Regular.ttf') format('truetype');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'NotoSansArabic';
+      src: url('./fonts/NotoSansArabic-Bold.ttf') format('truetype');
+      font-weight: 700; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Amiri';
+      src: url('./fonts/Amiri-Regular.ttf') format('truetype');
+      font-weight: 400; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Amiri';
+      src: url('./fonts/Amiri-Bold.ttf') format('truetype');
+      font-weight: 700; font-display: swap;
+    }
+
+    :root {
+      --bg: #0b0e14;
+      --card: #131924;
+      --elev: #1b2434;
+      --input: #0e131c;
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f4f6fa;
+      --muted: #9aa7bd;
+      --accent: #e11d48;
+      --gold: #d4af6a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'NotoSansArabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
+    }
+
+    .hidden { display: none !important; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+    h1 {
+      font-family: 'NotoKufiArabic', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .subtitle { font-size: 0.74rem; color: var(--muted); }
+    .pill {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .pill.live {
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 860px) {
+      .grid {
+        grid-template-columns: minmax(0, 1.3fr) 340px;
+        gap: 24px;
+        align-items: start;
+      }
+      .preview-col { position: sticky; top: 18px; }
+    }
+
+    /* Preview on top on mobile for instant feedback */
+    @media (max-width: 859px) {
+      .preview-col { order: -1; }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-head h2 {
+      font-family: 'NotoKufiArabic', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .hint { font-size: 0.74rem; color: var(--muted); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 480px) {
+      .three-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    .choice {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 11px 10px;
+      border-radius: 12px;
+      background: var(--input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .choice.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    body.tpl-quote .choice.active {
+      background: #c49b52;
+      border-color: #c49b52;
+      color: #0b0e14;
+    }
+    .choice small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.7rem;
+      opacity: 0.86;
+      margin-top: 2px;
+    }
+    .choice.text-right { text-align: right; padding: 10px 12px; }
+
+    .swatches { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 0.76rem; }
+    .swatch {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.74rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--input);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .swatch i {
+      width: 11px; height: 11px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+      display: inline-block;
+    }
+    .swatch.active {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.45);
+      background: var(--elev);
+      font-weight: 700;
+    }
+
+    label.field { display: flex; flex-direction: column; gap: 5px; font-size: 0.78rem; }
+    label.field > span, .row-label > span:first-child { font-weight: 700; color: #dde4ef; }
+    .row-label { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      color: var(--text);
+      font-family: 'NotoSansArabic', sans-serif;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus! */
+      line-height: 1.48;
+      -webkit-appearance: none;
+    }
+    select { font-size: 0.85rem; }
+    textarea { resize: vertical; }
+    input[type="text"]:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    input[type="range"] { width: 100%; accent-color: var(--gold); }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--elev);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-family: 'NotoKufiArabic', sans-serif;
+      font-size: 0.9rem;
+    }
+    body.tpl-quote .btn-primary {
+      background: #c49b52;
+      border-color: #c49b52;
+      color: #0b0e14;
+    }
+    .btn-link {
+      background: none; border: none; color: var(--gold);
+      font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+
+    .dropzone {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; text-align: center;
+      padding: 12px;
+      border-radius: 11px;
+      border: 1px dashed rgba(255,255,255,0.24);
+      background: var(--input);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .dropzone span { font-size: 0.71rem; color: var(--muted); }
+
+    .check-box {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--input);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .check-box input { width: 17px; height: 17px; accent-color: var(--gold); }
+
+    .tip {
+      font-size: 0.73rem;
+      color: var(--muted);
+      line-height: 1.55;
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+    }
+    .tip strong { color: var(--text); }
+
+    /* 9:16 Stage */
+    .preview-col { display: flex; flex-direction: column; align-items: center; gap: 11px; }
+    .reel-host { width: 100%; display: flex; justify-content: center; }
+
+    .reel-stage {
+      position: relative;
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0a0c10;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.55);
+      --p-accent: #e11d48;
+      --q-top: rgba(8,22,20,0.72);
+      --q-mid: rgba(10,28,24,0.38);
+      --q-bot: rgba(6,16,14,0.88);
+      --q-accent: #d4af6a;
+    }
+    .reel-stage.palette-obsidian { --q-top: rgba(10,10,12,0.78); --q-mid: rgba(14,14,16,0.48); --q-bot: rgba(8,8,10,0.92); --q-accent: #e5d5b5; }
+    .reel-stage.palette-bronze { --q-top: rgba(26,18,13,0.75); --q-mid: rgba(32,22,16,0.42); --q-bot: rgba(18,12,9,0.90); --q-accent: #e0a458; }
+
+    .bg-media {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+    }
+    .ken-burns { animation: kb 16s ease-in-out infinite alternate; }
+    @keyframes kb { from { transform: scale(1.0); } to { transform: scale(1.08); } }
+
+    .prog-bar {
+      position: absolute; top: 0; right: 0; height: 4px; width: 0%;
+      background: var(--p-accent); z-index: 20; transition: width 0.25s linear;
+    }
+    .layer { position: absolute; inset: 0; }
+
+    /* News Layer */
+    .scrim-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 22%;
+      background: linear-gradient(180deg, rgba(6,10,18,0.88), rgba(6,10,18,0.35) 60%, transparent);
+    }
+    .scrim-bot {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 52%;
+      background: linear-gradient(0deg, rgba(5,8,15,0.96), rgba(5,8,15,0.82) 42%, rgba(5,8,15,0.3) 76%, transparent);
+    }
+    .n-top {
+      position: absolute; top: 5.5%; left: 5.5%; right: 5.5%;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .n-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 4px;
+      background: var(--p-accent); color: #fff;
+      font-family: 'NotoKufiArabic', sans-serif; font-size: 0.64rem; font-weight: 700;
+    }
+    .n-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+    .n-ch {
+      background: rgba(8,12,22,0.62); border: 1px solid rgba(255,255,255,0.16);
+      padding: 3px 8px; border-radius: 6px; text-align: left;
+    }
+    .n-ch-name { font-family: 'NotoKufiArabic', sans-serif; font-size: 0.5rem; font-weight: 700; line-height: 1.2; }
+    .n-ch-handle { font-size: 0.44rem; color: rgba(255,255,255,0.75); line-height: 1.15; }
+    .n-cap-wrap {
+      position: absolute; top: 13.5%; left: 6%; right: 6%;
+      display: flex; justify-content: center;
+    }
+    .n-cap {
+      display: inline-block; max-width: 96%;
+      padding: 6px 12px; border-radius: 7px;
+      background: rgba(6,10,18,0.85);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-bottom: 2px solid var(--p-accent);
+      font-size: 0.68rem; font-weight: 700; text-align: center; line-height: 1.48;
+      color: #fff;
+    }
+    .n-panel { position: absolute; left: 5.5%; right: 5.5%; bottom: 13.6%; }
+    .n-card {
+      background: rgba(10,15,28,0.80);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-right: 4px solid var(--p-accent);
+      border-radius: 5px 2px 2px 5px;
+      padding: 11px 12px;
+    }
+    .n-kicker {
+      font-family: 'NotoKufiArabic', sans-serif;
+      font-size: 0.48rem; font-weight: 700; color: var(--p-accent);
+      margin-bottom: 4px;
+    }
+    .n-headline {
+      font-family: 'NotoKufiArabic', sans-serif;
+      font-size: 0.88rem; font-weight: 700; line-height: 1.56; color: #fff;
+    }
+    .n-summary {
+      margin-top: 6px; padding-top: 6px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      font-size: 0.58rem; line-height: 1.48; color: rgba(241,245,249,0.9);
+    }
+    .n-ticker {
+      position: absolute; left: 5.5%; right: 5.5%; bottom: 8%; height: 22px;
+      display: flex; align-items: center;
+      background: rgba(8,12,22,0.90); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 4px; overflow: hidden;
+    }
+    .n-ticker-tag {
+      height: 100%; padding: 0 8px;
+      display: flex; align-items: center;
+      background: var(--p-accent);
+      font-family: 'NotoKufiArabic', sans-serif; font-size: 0.48rem; font-weight: 700; white-space: nowrap;
+    }
+    .n-ticker-txt {
+      padding: 0 8px; font-size: 0.5rem; color: rgba(255,255,255,0.92);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Quote Layer */
+    .q-veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, var(--q-top), var(--q-mid) 45%, var(--q-mid) 60%, var(--q-bot));
+    }
+    .q-frame {
+      position: absolute; top: 4.5%; left: 5%; right: 5%; bottom: 7.5%;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 4px; pointer-events: none;
+    }
+    .q-series {
+      position: absolute; top: 7.6%; left: 0; right: 0;
+      text-align: center; font-size: 0.56rem; color: var(--q-accent);
+    }
+    .q-center {
+      position: absolute; top: 50%; left: 9%; right: 9%;
+      transform: translateY(-54%);
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .q-mark {
+      font-family: 'Amiri', serif; font-size: 3rem; line-height: 0.65;
+      color: var(--q-accent); opacity: 0.58; margin-bottom: 8px;
+    }
+    .q-text {
+      font-family: 'Amiri', serif; font-weight: 700;
+      font-size: 1.12rem; line-height: 1.75; color: #f6f3ec;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.45);
+    }
+    .q-div {
+      margin: 14px 0 9px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .q-div span { width: 24px; height: 1px; background: var(--q-accent); opacity: 0.45; }
+    .q-div i { width: 4px; height: 4px; background: var(--q-accent); transform: rotate(45deg); display: block; }
+    .q-author { font-size: 0.64rem; color: #d1cab9; }
+    .q-cap-wrap {
+      position: absolute; left: 8%; right: 8%; bottom: 15.6%;
+      display: flex; justify-content: center;
+    }
+    .q-cap {
+      display: inline-block; max-width: 94%;
+      padding: 4px 11px; border-radius: 999px;
+      background: rgba(0,0,0,0.44); border: 1px solid rgba(255,255,255,0.16);
+      font-size: 0.56rem; color: #f6f3ec; text-align: center;
+    }
+    .q-footer {
+      position: absolute; bottom: 10%; left: 0; right: 0;
+      text-align: center; font-size: 0.54rem; color: #f6f3ec;
+    }
+    .q-footer b { color: var(--q-accent); margin: 0 5px; }
+
+    /* Safe Zone */
+    .safe { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
+    .sz-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 8%;
+      border-bottom: 1.5px dashed rgba(253,224,71,0.8); background: rgba(253,224,71,0.12);
+      display: flex; align-items: flex-end; justify-content: center; font-size: 0.46rem; color: #fef08a; font-weight: 700;
+    }
+    .sz-bot {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 12.5%;
+      border-top: 1.5px dashed rgba(253,224,71,0.8); background: rgba(253,224,71,0.12);
+      display: flex; align-items: flex-start; justify-content: center; font-size: 0.46rem; color: #fef08a; font-weight: 700;
+    }
+    .sz-side {
+      position: absolute; top: 8%; bottom: 12.5%; right: 0; width: 10%;
+      border-left: 1.5px dashed rgba(253,224,71,0.65);
+    }
+
+    /* Fullscreen Play Mode for iPhone Screen Recording */
+    .fs-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: #000;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fs-overlay .reel-stage {
+      max-width: none;
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      border-radius: 0;
+      border: none;
+    }
+    .fs-close {
+      position: absolute;
+      top: calc(env(safe-area-inset-top) + 12px);
+      left: 12px;
+      z-index: 30;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(0,0,0,0.62);
+      color: #fff; font-size: 1.15rem; font-weight: 700;
+      cursor: pointer;
+    }
+
+    .actions { width: 100%; max-width: 300px; display: flex; flex-direction: column; gap: 8px; }
+    .status { font-size: 0.74rem; color: var(--muted); text-align: center; min-height: 16px; }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(0,0,0,0.82);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; max-width: 360px; width: 100%;
+      display: flex; flex-direction: column; gap: 10px; text-align: center;
+    }
+    .modal-box video { width: 100%; max-height: 55vh; border-radius: 10px; background: #000; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img class="brand-icon" src="./assets/icon-180.png" alt="ريلز العربي" />
+        <div>
+          <h1>استوديو ريلز العربي</h1>
+          <div class="subtitle">9:16 بدون حواف سوداء • معلّق ومعلّقة • خلفيات بدون موسيقى</div>
+        </div>
+      </div>
+      <span id="livePill" class="pill">1080×1920</span>
+    </header>
+
+    <div class="grid">
+      <!-- Controls -->
+      <main class="stack">
+        <!-- 1. Template -->
+        <section class="card">
+          <div class="card-head">
+            <h2>1. نوع المقطع</h2>
+            <span class="hint">قالبان مخصّصان</span>
+          </div>
+          <div class="two-col">
+            <button id="btnNews" class="choice active" type="button">قالب الأخبار<small>إعلامي واضح وعاجل</small></button>
+            <button id="btnQuote" class="choice" type="button">قالب الاقتباسات<small>هادئ وأنيق بخط أميري</small></button>
+          </div>
+          <div id="newsColors" class="swatches">
+            <span>اللون:</span>
+            <button data-accent="#e11d48" class="swatch active" type="button"><i style="background:#e11d48"></i>أحمر</button>
+            <button data-accent="#d97706" class="swatch" type="button"><i style="background:#d97706"></i>ذهبي</button>
+            <button data-accent="#2563eb" class="swatch" type="button"><i style="background:#2563eb"></i>أزرق</button>
+          </div>
+          <div id="quoteColors" class="swatches hidden">
+            <span>المزاج:</span>
+            <button data-palette="emerald" class="swatch active" type="button"><i style="background:#1c473e"></i>زمردي هادئ</button>
+            <button data-palette="obsidian" class="swatch" type="button"><i style="background:#232428"></i>فحمي دافئ</button>
+            <button data-palette="bronze" class="swatch" type="button"><i style="background:#5c3d22"></i>برونزي ليلي</button>
+          </div>
+        </section>
+
+        <!-- 2. Text -->
+        <section class="card">
+          <div class="card-head">
+            <h2>2. نص الخبر أو الاقتباس</h2>
+            <span id="estDur" class="hint">~10 ثوانٍ</span>
+          </div>
+          <div class="two-col">
+            <label class="field">
+              <span id="lblBadge">الشارة العلوية</span>
+              <input id="inBadge" type="text" value="عاجل" />
+            </label>
+            <label id="wrapTicker" class="field">
+              <span>شريط سفلي</span>
+              <input id="inTicker" type="text" value="تابع القناة للحصول على ملخصات يومية" />
+            </label>
+            <label id="wrapAuthor" class="field hidden">
+              <span>القائل / المصدر</span>
+              <input id="inAuthor" type="text" value="حكمة اليوم" />
+            </label>
+          </div>
+          <label class="field">
+            <span id="lblHeadline">عنوان الخبر الرئيسي</span>
+            <textarea id="inHeadline" rows="2">تطورات متسارعة في تقنيات الذكاء الاصطناعي تفتح آفاقاً جديدة لصنّاع المحتوى</textarea>
+          </label>
+          <label id="wrapSummary" class="field">
+            <span>ملخص مختصر (اختياري)</span>
+            <input id="inSummary" type="text" value="تحوّل يتيح إنتاج مقاطع إخبارية عمودية احترافية مباشرةً من هاتفك." />
+          </label>
+          <label class="field">
+            <div class="row-label">
+              <span>النص الذي سيقرؤه المعلّق الصوتي</span>
+              <button id="btnCopyHl" class="btn-link" type="button">نسخ من العنوان</button>
+            </div>
+            <textarea id="inScript" rows="3">أهلاً بكم. في تطوّر لافت يهمّ صنّاع المحتوى، أصبحت أدوات إنتاج الأخبار والمقاطع العمودية أسرع وأسهل مباشرةً من الآيفون، بجودة واضحة وبصوت معلّق احترافي.</textarea>
+          </label>
+        </section>
+
+        <!-- 3. Narrator -->
+        <section class="card">
+          <div class="card-head">
+            <h2>3. المعلّق الصوتي</h2>
+            <span class="hint">أصوات الآيفون العربية</span>
+          </div>
+          <div class="two-col">
+            <button id="narMale" class="choice text-right active" type="button">معلّق شاب (ذكر)<small>واضح ومناسب للأخبار</small></button>
+            <button id="narFemale" class="choice text-right" type="button">معلّقة شابة (أنثى)<small>نقية للأخبار والاقتباسات</small></button>
+          </div>
+          <div class="two-col">
+            <label class="field">
+              <span>الصوت العربي</span>
+              <select id="voiceSelect"><option value="">جاري فحص الأصوات...</option></select>
+            </label>
+            <label class="field">
+              <div class="row-label"><span>سرعة القراءة</span><span id="rateVal" class="hint">1.00×</span></div>
+              <input id="inRate" type="range" min="0.80" max="1.25" step="0.05" value="1.00" />
+            </label>
+          </div>
+          <div class="two-col">
+            <button id="btnTestVoice" class="btn" type="button">استماع لصوت المعلّق</button>
+            <button id="btnStopAll" class="btn" type="button">إيقاف الصوت</button>
+          </div>
+          <p id="voiceInfo" class="hint"></p>
+          <p class="tip">لأنقى صوت عربي على الآيفون: <strong>الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية</strong> وحمّل النسخة المحسّنة (Enhanced).</p>
+        </section>
+
+        <!-- 4. Non-musical ambient background -->
+        <section class="card">
+          <div class="card-head">
+            <h2>4. خلفية صوتية (ليست موسيقى)</h2>
+            <span class="hint">بدون معازف</span>
+          </div>
+          <div class="three-col">
+            <button data-amb="news_room" class="choice active" type="button">أجواء أخبار</button>
+            <button data-amb="rain" class="choice" type="button">مطر هادئ</button>
+            <button data-amb="wind" class="choice" type="button">نسيم ليل</button>
+            <button data-amb="room" class="choice" type="button">هدوء استوديو</button>
+            <button data-amb="none" class="choice" type="button">بدون خلفية</button>
+          </div>
+          <div class="two-col" style="align-items:end">
+            <label class="field">
+              <div class="row-label"><span>مستوى الصوت</span><span id="ambVolVal" class="hint">24%</span></div>
+              <input id="inAmbVol" type="range" min="0.05" max="0.65" step="0.01" value="0.24" />
+            </label>
+            <button id="btnTestAmb" class="btn" type="button">تجربة الخلفية</button>
+          </div>
+        </section>
+
+        <!-- 5. Media & Branding -->
+        <section class="card">
+          <h2 style="font-family:'NotoKufiArabic',sans-serif;font-size:0.88rem">5. الخلفية وهوية القناة</h2>
+          <div class="two-col">
+            <label class="field"><span>اسم القناة</span><input id="inChannel" type="text" value="قناتي" /></label>
+            <label class="field"><span>المعرّف</span><input id="inHandle" type="text" value="@mychannel" dir="ltr" /></label>
+          </div>
+          <div class="two-col">
+            <label class="dropzone">
+              <strong id="lblBg">صورة أو فيديو من الآيفون</strong>
+              <span>قصّ تلقائي 9:16 بدون حواف سوداء</span>
+              <input id="inBg" type="file" accept="image/*,video/*" hidden />
+            </label>
+            <label class="check-box">
+              <input id="inSafe" type="checkbox" />
+              <span>حدود الأمان (IG / Shorts)</span>
+            </label>
+          </div>
+        </section>
+      </main>
+
+      <!-- Live 9:16 Preview -->
+      <aside class="preview-col">
+        <div id="reelHost" class="reel-host">
+          <div id="reelStage" class="reel-stage palette-emerald">
+            <img id="bgImg" class="bg-media" src="./assets/news_bg.jpg" alt="" />
+            <video id="bgVideo" class="bg-media hidden" muted loop playsinline autoplay></video>
+            <div id="progBar" class="prog-bar"></div>
+
+            <!-- News -->
+            <div id="layerNews" class="layer">
+              <div class="scrim-top"></div>
+              <div class="scrim-bot"></div>
+              <div class="n-top">
+                <span id="pNewsBadge" class="n-badge">عاجل</span>
+                <div class="n-ch">
+                  <div id="pNewsCh" class="n-ch-name">قناتي</div>
+                  <div id="pNewsHd" class="n-ch-handle" dir="ltr">@mychannel</div>
+                </div>
+              </div>
+              <div class="n-cap-wrap"><span id="pNewsCap" class="n-cap"></span></div>
+              <div class="n-panel">
+                <div class="n-card">
+                  <div class="n-kicker">— تغطية خاصة</div>
+                  <div id="pNewsHl" class="n-headline"></div>
+                  <div id="pNewsSum" class="n-summary"></div>
+                </div>
+              </div>
+              <div id="pNewsTkWrap" class="n-ticker">
+                <span class="n-ticker-tag">تابع</span>
+                <span id="pNewsTk" class="n-ticker-txt"></span>
+              </div>
+            </div>
+
+            <!-- Quote -->
+            <div id="layerQuote" class="layer hidden">
+              <div class="q-veil"></div>
+              <div class="q-frame"></div>
+              <div id="pQuoteBadge" class="q-series">── اقتباس مختار ──</div>
+              <div class="q-center">
+                <div class="q-mark">«</div>
+                <p id="pQuoteText" class="q-text"></p>
+                <div class="q-div"><span></span><i></i><span></span></div>
+                <div id="pQuoteAu" class="q-author"></div>
+              </div>
+              <div class="q-cap-wrap"><span id="pQuoteCap" class="q-cap"></span></div>
+              <div class="q-footer">
+                <span id="pQuoteCh">قناتي</span><b>•</b><span id="pQuoteHd" dir="ltr">@mychannel</span>
+              </div>
+            </div>
+
+            <div id="safeOverlay" class="safe hidden">
+              <div class="sz-top">منطقة أزرار YouTube / IG</div>
+              <div class="sz-bot">منطقة الوصف والتفاعل</div>
+              <div class="sz-side"></div>
+            </div>
+
+            <button id="btnExitFs" class="fs-close hidden" type="button" aria-label="إغلاق">×</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnPlayReel" class="btn btn-primary" type="button">تشغيل الريل كامل (صوت + خلفية)</button>
+          <div class="two-col">
+            <button id="btnExport" class="btn" type="button">تصدير فيديو 9:16</button>
+            <button id="btnPng" class="btn" type="button">تنزيل صورة PNG</button>
+          </div>
+          <p id="statusMsg" class="status"></p>
+          <p class="tip" style="border:none;padding:0;text-align:center">
+            لتثبيت التطبيق على الآيفون: اضغط <strong>مشاركة ← إضافة إلى الشاشة الرئيسية</strong>. ولحفظ الفيديو <strong>مع صوت المعلّق</strong> فعّل تسجيل الشاشة واضغط «تشغيل الريل كامل».
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="exportModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>الفيديو جاهز (1080×1920)</strong>
+        <button id="closeExport" class="btn" style="padding:4px 10px" type="button">×</button>
+      </div>
+      <video id="expVid" controls playsinline></video>
+      <a id="expLink" class="btn btn-primary" download>تنزيل ملف الفيديو</a>
+      <p class="hint">مُدمج مع الخلفية الصوتية غير الموسيقية بدون حواف سوداء.</p>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      tpl: "news", accent: "#e11d48", palette: "emerald", gender: "male",
+      amb: "news_room", ambVol: 0.24,
+      customBgUrl: null, customIsVideo: false,
+      voices: [], audioCtx: null, ambStop: null, ambOn: false,
+      isPlaying: false, token: 0
+    };
+    const $ = (id) => document.getElementById(id);
+    const MALE = ["maged","majed","tarik","tariq","hamed","shakir","hamdan","fahed","bassel","omar","taha","laith","moaz","male","ماجد","طارق"];
+    const FEMALE = ["laila","layla","mariam","salma","zariyah","fatima","noura","amal","rana","amina","hoda","zeina","female","ليلى","مريم","سلمى"];
+
+    const splitAr = (t) => (t || "").split(/(?<=[.!?؟!؛،])\s+|\n+/).map(s => s.trim()).filter(Boolean);
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) {
+        $("voiceSelect").innerHTML = '<option value="">النطق غير مدعوم هنا</option>';
+        return;
+      }
+      const all = speechSynthesis.getVoices() || [];
+      const ar = all.filter(v => (v.lang || "").toLowerCase().startsWith("ar"));
+      state.voices = ar.length ? ar : all;
+      const sel = $("voiceSelect");
+      const prev = sel.value;
+      sel.innerHTML = "";
+      if (!ar.length) {
+        sel.innerHTML = '<option value="">لا يوجد صوت عربي محمّل</option>';
+        $("voiceInfo").textContent = "حمّل صوتاً عربياً من إعدادات الآيفون.";
+        return;
+      }
+      ar.forEach(v => {
+        const o = document.createElement("option");
+        o.value = v.name; o.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(o);
+      });
+      if (prev && ar.some(v => v.name === prev)) sel.value = prev;
+      else pickGender();
+    }
+
+    function pickGender() {
+      const ar = state.voices.filter(v => (v.lang || "").toLowerCase().startsWith("ar"));
+      if (!ar.length) return;
+      const keys = state.gender === "female" ? FEMALE : MALE;
+      const match = ar.find(v => keys.some(k => v.name.toLowerCase().includes(k)));
+      if (match) {
+        $("voiceSelect").value = match.name;
+        $("voiceInfo").textContent = `الصوت المختار: ${match.name}`;
+      } else {
+        $("voiceSelect").value = ar[0].name;
+        $("voiceInfo").textContent = state.gender === "female"
+          ? "صوت عربي واحد متاح: تم ضبط النبرة لتقارب الأنثى."
+          : "صوت عربي واحد متاح: تم ضبط النبرة لتقارب الذكر.";
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getCtx() {
+      if (!state.audioCtx) state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (state.audioCtx.state === "suspended") state.audioCtx.resume();
+      return state.audioCtx;
+    }
+
+    function noiseBuf(ctx, type = "pink", sec = 4) {
+      const len = Math.floor(ctx.sampleRate * sec);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      if (type === "brown") {
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+          d[i] = last * 3.1;
+        }
+      } else {
+        let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.99886*b0 + w*0.0555179; b1 = 0.99332*b1 + w*0.0750759;
+          b2 = 0.96900*b2 + w*0.1538520; b3 = 0.86650*b3 + w*0.3104856;
+          b4 = 0.55000*b4 + w*0.5329522; b5 = -0.7616*b5 - w*0.0168980;
+          d[i] = (b0+b1+b2+b3+b4+b5+b6 + w*0.5362) * 0.11;
+          b6 = w * 0.115926;
+        }
+      }
+      return buf;
+    }
+
+    function startAmb(dest = null) {
+      stopAmb();
+      if (state.amb === "none") return () => {};
+      const ctx = getCtx();
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, ctx.currentTime);
+      master.gain.exponentialRampToValueAtTime(Math.max(0.02, state.ambVol * 0.85), ctx.currentTime + 0.5);
+      master.connect(dest || ctx.destination);
+      const srcs = [], timers = [];
+
+      if (state.amb === "rain") {
+        const s = ctx.createBufferSource(); s.buffer = noiseBuf(ctx, "pink", 4); s.loop = true;
+        const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 340;
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2500;
+        s.connect(hp); hp.connect(lp); lp.connect(master); s.start(); srcs.push(s);
+      } else if (state.amb === "wind") {
+        const s = ctx.createBufferSource(); s.buffer = noiseBuf(ctx, "brown", 5); s.loop = true;
+        const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 330; bp.Q.value = 1.4;
+        const lfo = ctx.createOscillator(); lfo.frequency.value = 0.14;
+        const lg = ctx.createGain(); lg.gain.value = 150;
+        lfo.connect(lg); lg.connect(bp.frequency);
+        s.connect(bp); bp.connect(master); s.start(); lfo.start(); srcs.push(s, lfo);
+      } else if (state.amb === "room") {
+        const s = ctx.createBufferSource(); s.buffer = noiseBuf(ctx, "brown", 4); s.loop = true;
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 400;
+        s.connect(lp); lp.connect(master); s.start(); srcs.push(s);
+      } else if (state.amb === "news_room") {
+        const s = ctx.createBufferSource(); s.buffer = noiseBuf(ctx, "brown", 4); s.loop = true;
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 260;
+        const gr = ctx.createGain(); gr.gain.value = 0.55;
+        s.connect(lp); lp.connect(gr); gr.connect(master); s.start(); srcs.push(s);
+        const tick = () => {
+          const t = ctx.currentTime;
+          const ns = ctx.createBufferSource(); ns.buffer = noiseBuf(ctx, "pink", 0.08);
+          const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1650; bp.Q.value = 4.5;
+          const tg = ctx.createGain();
+          tg.gain.setValueAtTime(0.0001, t);
+          tg.gain.linearRampToValueAtTime(0.18, t + 0.004);
+          tg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+          ns.connect(bp); bp.connect(tg); tg.connect(master); ns.start(t); ns.stop(t + 0.06);
+        };
+        tick(); timers.push(setInterval(tick, 1000));
+      }
+
+      const stop = () => {
+        timers.forEach(clearInterval);
+        try {
+          master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.1);
+          setTimeout(() => { srcs.forEach(x => { try { x.stop(); } catch (_) {} }); try { master.disconnect(); } catch (_) {} }, 260);
+        } catch (_) {}
+      };
+      state.ambStop = stop;
+      return stop;
+    }
+
+    function stopAmb() {
+      if (state.ambStop) { state.ambStop(); state.ambStop = null; }
+      state.ambOn = false;
+      $("btnTestAmb").textContent = "تجربة الخلفية";
+    }
+
+    function makeUtt(text) {
+      const u = new SpeechSynthesisUtterance(text);
+      const v = state.voices.find(x => x.name === $("voiceSelect").value);
+      u.lang = v ? (v.lang || "ar-SA") : "ar-SA";
+      if (v) u.voice = v;
+      u.rate = parseFloat($("inRate").value || "1");
+      const isF = v && FEMALE.some(k => v.name.toLowerCase().includes(k));
+      const isM = v && MALE.some(k => v.name.toLowerCase().includes(k));
+      u.pitch = state.gender === "female" ? (isF ? 1.05 : 1.18) : (isM ? 0.98 : 0.88);
+      return u;
+    }
+
+    function stopAll() {
+      state.token++;
+      state.isPlaying = false;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      stopAmb();
+      $("livePill").textContent = "1080×1920";
+      $("livePill").classList.remove("live");
+      $("reelHost").classList.remove("fs-overlay");
+      $("btnExitFs").classList.add("hidden");
+      $("bgImg").classList.remove("ken-burns");
+      $("progBar").style.width = "0%";
+      sync();
+    }
+
+    function sync() {
+      const isNews = state.tpl === "news";
+      document.body.classList.toggle("tpl-quote", !isNews);
+      $("layerNews").classList.toggle("hidden", !isNews);
+      $("layerQuote").classList.toggle("hidden", isNews);
+      $("newsColors").classList.toggle("hidden", !isNews);
+      $("quoteColors").classList.toggle("hidden", isNews);
+      $("wrapSummary").classList.toggle("hidden", !isNews);
+      $("wrapTicker").classList.toggle("hidden", !isNews);
+      $("wrapAuthor").classList.toggle("hidden", isNews);
+      $("lblBadge").textContent = isNews ? "الشارة العلوية" : "عنوان السلسلة";
+      $("lblHeadline").textContent = isNews ? "عنوان الخبر الرئيسي" : "نص الاقتباس";
+      $("btnNews").classList.toggle("active", isNews);
+      $("btnQuote").classList.toggle("active", !isNews);
+
+      const stage = $("reelStage");
+      stage.className = `reel-stage palette-${state.palette}`;
+      stage.style.setProperty("--p-accent", state.accent);
+      $("progBar").style.background = isNews ? state.accent : "#d4af6a";
+
+      const defBg = isNews ? "./assets/news_bg.jpg" : "./assets/quote_bg.jpg";
+      if (state.customBgUrl && state.customIsVideo) {
+        $("bgImg").classList.add("hidden");
+        $("bgVideo").classList.remove("hidden");
+        if ($("bgVideo").src !== state.customBgUrl) $("bgVideo").src = state.customBgUrl;
+      } else {
+        $("bgVideo").classList.add("hidden");
+        $("bgImg").classList.remove("hidden");
+        $("bgImg").src = state.customBgUrl || defBg;
+      }
+
+      const badge = $("inBadge").value.trim() || (isNews ? "عاجل" : "اقتباس مختار");
+      const hl = $("inHeadline").value.trim();
+      const sum = $("inSummary").value.trim();
+      const tk = $("inTicker").value.trim();
+      const au = $("inAuthor").value.trim();
+      const ch = $("inChannel").value.trim();
+      const hd = $("inHandle").value.trim();
+      const sc = $("inScript").value.trim();
+      const first = splitAr(sc || hl)[0] || "";
+
+      $("pNewsBadge").textContent = badge;
+      $("pNewsHl").textContent = hl;
+      $("pNewsSum").textContent = sum;
+      $("pNewsSum").classList.toggle("hidden", !sum);
+      if (!state.isPlaying) $("pNewsCap").textContent = first;
+      $("pNewsCap").classList.toggle("hidden", !first);
+      $("pNewsCh").textContent = ch;
+      $("pNewsHd").textContent = hd;
+      $("pNewsTk").textContent = tk;
+      $("pNewsTkWrap").classList.toggle("hidden", !tk);
+
+      $("pQuoteBadge").textContent = `── ${badge} ──`;
+      $("pQuoteText").textContent = hl;
+      $("pQuoteAu").textContent = au ? `— ${au}` : "";
+      $("pQuoteAu").classList.toggle("hidden", !au);
+      if (!state.isPlaying) $("pQuoteCap").textContent = first;
+      $("pQuoteCap").classList.toggle("hidden", !first);
+      $("pQuoteCh").textContent = ch;
+      $("pQuoteHd").textContent = hd;
+
+      $("safeOverlay").classList.toggle("hidden", !$("inSafe").checked || state.isPlaying);
+      const words = (sc || hl).split(/\s+/).filter(Boolean).length;
+      const rate = parseFloat($("inRate").value || "1");
+      $("estDur").textContent = `~${Math.max(4, Math.round(words / (2.25 * rate) + 0.8))} ثوانٍ`;
+    }
+
+    function playFull() {
+      stopAll();
+      const chunks = splitAr(($("inScript").value || $("inHeadline").value || "").trim());
+      if (!chunks.length) { $("statusMsg").textContent = "اكتب نص الخبر أولاً."; return; }
+      const tok = ++state.token;
+      state.isPlaying = true;
+      $("livePill").textContent = "قيد التشغيل";
+      $("livePill").classList.add("live");
+      $("safeOverlay").classList.add("hidden");
+      $("reelHost").classList.add("fs-overlay");
+      $("btnExitFs").classList.remove("hidden");
+      $("bgImg").classList.add("ken-burns");
+      startAmb();
+
+      if (!("speechSynthesis" in window)) return;
+      let i = 0;
+      const next = () => {
+        if (tok !== state.token) return;
+        if (i >= chunks.length) {
+          $("progBar").style.width = "100%";
+          setTimeout(() => { if (tok === state.token) stopAll(); }, 1000);
+          return;
+        }
+        $("pNewsCap").textContent = chunks[i];
+        $("pQuoteCap").textContent = chunks[i];
+        $("progBar").style.width = `${Math.round(((i + 0.4) / chunks.length) * 100)}%`;
+        const u = makeUtt(chunks[i]);
+        u.onend = () => { i++; setTimeout(next, 160); };
+        u.onerror = () => { i++; setTimeout(next, 180); };
+        speechSynthesis.speak(u);
+      };
+      next();
+    }
+
+    function drawCanvas(ctx, W, H, p = 0.2) {
+      if (state.customBgUrl && state.customIsVideo && $("bgVideo").readyState >= 2) {
+        const v = $("bgVideo"), ir = v.videoWidth / v.videoHeight, tr = W / H;
+        let sw = v.videoWidth, sh = v.videoHeight, sx = 0, sy = 0;
+        if (ir > tr) { sw = sh * tr; sx = (v.videoWidth - sw) / 2; } else { sh = sw / tr; sy = (v.videoHeight - sh) / 2; }
+        ctx.drawImage(v, sx, sy, sw, sh, 0, 0, W, H);
+      } else if ($("bgImg").complete && $("bgImg").naturalWidth > 0) {
+        const img = $("bgImg"), zoom = 1 + p * 0.06;
+        const ir = img.naturalWidth / img.naturalHeight, tr = W / H;
+        let sw = img.naturalWidth, sh = img.naturalHeight;
+        if (ir > tr) sw = sh * tr; else sh = sw / tr;
+        sw /= zoom; sh /= zoom;
+        ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, W, H);
+      } else {
+        ctx.fillStyle = "#0a0c10"; ctx.fillRect(0, 0, W, H);
+      }
+
+      const ov = ctx.createLinearGradient(0, 0, 0, H);
+      if (state.tpl === "news") {
+        ov.addColorStop(0, "rgba(6,10,18,0.82)"); ov.addColorStop(0.35, "rgba(6,10,18,0.08)");
+        ov.addColorStop(0.65, "rgba(6,10,18,0.22)"); ov.addColorStop(1, "rgba(5,8,15,0.95)");
+      } else if (state.palette === "obsidian") {
+        ov.addColorStop(0, "rgba(10,10,12,0.78)"); ov.addColorStop(0.5, "rgba(14,14,16,0.48)"); ov.addColorStop(1, "rgba(8,8,10,0.92)");
+      } else if (state.palette === "bronze") {
+        ov.addColorStop(0, "rgba(26,18,13,0.75)"); ov.addColorStop(0.5, "rgba(32,22,16,0.42)"); ov.addColorStop(1, "rgba(18,12,9,0.90)");
+      } else {
+        ov.addColorStop(0, "rgba(8,22,20,0.72)"); ov.addColorStop(0.5, "rgba(10,28,24,0.38)"); ov.addColorStop(1, "rgba(6,16,14,0.88)");
+      }
+      ctx.fillStyle = ov; ctx.fillRect(0, 0, W, H);
+
+      ctx.direction = "rtl";
+      const isNews = state.tpl === "news";
+      const barColor = isNews ? state.accent : "#d4af6a";
+      ctx.fillStyle = barColor;
+      ctx.fillRect(W * (1 - p), 0, W * Math.max(0.015, p), 10);
+
+      const badge = $("inBadge").value.trim() || (isNews ? "عاجل" : "اقتباس مختار");
+      const hl = $("inHeadline").value.trim();
+      const sum = $("inSummary").value.trim();
+      const au = $("inAuthor").value.trim();
+      const ch = $("inChannel").value.trim();
+      const hd = $("inHandle").value.trim();
+      const wrap = (t, mw) => {
+        const ws = (t || "").split(/\s+/), out = []; let cur = "";
+        for (const w of ws) { const c = cur ? cur + " " + w : w; if (ctx.measureText(c).width > mw && cur) { out.push(cur); cur = w; } else cur = c; }
+        if (cur) out.push(cur); return out;
+      };
+
+      if (isNews) {
+        ctx.fillStyle = state.accent; ctx.fillRect(W - 246, 102, 186, 68);
+        ctx.fillStyle = "#fff"; ctx.font = "bold 30px NotoKufiArabic, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(badge, W - 153, 148);
+        ctx.fillStyle = "rgba(8,12,22,0.84)"; ctx.fillRect(60, 1210, W - 120, 440);
+        ctx.fillStyle = state.accent; ctx.fillRect(W - 72, 1210, 12, 440);
+        ctx.fillStyle = "#fff"; ctx.font = "bold 54px NotoKufiArabic, sans-serif"; ctx.textAlign = "right";
+        wrap(hl, W - 200).slice(0, 3).forEach((ln, i) => ctx.fillText(ln, W - 102, 1320 + i * 86));
+        ctx.fillStyle = "rgba(241,245,249,0.9)"; ctx.font = "28px NotoSansArabic, sans-serif";
+        wrap(sum, W - 200).slice(0, 2).forEach((ln, i) => ctx.fillText(ln, W - 102, 1572 + i * 44));
+        const tk = $("inTicker").value.trim();
+        if (tk) {
+          ctx.fillStyle = "rgba(8,12,22,0.9)"; ctx.fillRect(60, 1696, W - 120, 62);
+          ctx.fillStyle = state.accent; ctx.fillRect(W - 156, 1696, 96, 62);
+          ctx.fillStyle = "#fff"; ctx.font = "bold 24px NotoKufiArabic, sans-serif"; ctx.textAlign = "center";
+          ctx.fillText("تابع", W - 108, 1736);
+          ctx.textAlign = "right"; ctx.font = "24px NotoSansArabic, sans-serif";
+          ctx.fillText(tk, W - 178, 1736);
+        }
+      } else {
+        ctx.strokeStyle = "rgba(255,255,255,0.14)"; ctx.lineWidth = 2;
+        ctx.strokeRect(56, 84, W - 112, H - 232);
+        ctx.fillStyle = "#d4af6a"; ctx.textAlign = "center"; ctx.font = "26px NotoSansArabic, sans-serif";
+        ctx.fillText(`── ${badge} ──`, W / 2, 184);
+        ctx.font = "bold 148px Amiri, serif"; ctx.fillText("«", W / 2, 690);
+        ctx.fillStyle = "#f6f3ec"; ctx.font = "bold 64px Amiri, serif";
+        wrap(hl, W - 200).slice(0, 5).forEach((ln, i) => ctx.fillText(ln, W / 2, 830 + i * 110));
+        if (au) { ctx.fillStyle = "#d1cab9"; ctx.font = "32px NotoSansArabic, sans-serif"; ctx.fillText("— " + au, W / 2, 1390); }
+        ctx.fillStyle = "#f6f3ec"; ctx.font = "28px NotoSansArabic, sans-serif";
+        ctx.fillText(`${ch}  •  ${hd}`, W / 2, 1690);
+      }
+
+      const chunks = splitAr(($("inScript").value || hl).trim());
+      if (chunks.length) {
+        const cap = chunks[Math.min(chunks.length - 1, Math.floor(p * chunks.length))];
+        ctx.font = "bold 36px NotoSansArabic, sans-serif";
+        const cw = Math.min(W - 140, ctx.measureText(cap).width + 64);
+        const cy = isNews ? 255 : 1500;
+        ctx.fillStyle = "rgba(6,10,18,0.8)"; ctx.fillRect((W - cw) / 2, cy, cw, 76);
+        ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.fillText(cap, W / 2, cy + 50);
+      }
+    }
+
+    async function exportVid() {
+      stopAll();
+      await document.fonts.ready;
+      if (!("MediaRecorder" in window)) {
+        $("statusMsg").textContent = "استخدم تسجيل الشاشة مع زر «تشغيل الريل كامل»."; return;
+      }
+      const W = 1080, H = 1920, FPS = 30;
+      const words = (($("inScript").value || $("inHeadline").value).trim().split(/\s+/).filter(Boolean).length);
+      const dur = Math.max(5, Math.min(45, Math.round(words / (2.25 * parseFloat($("inRate").value || "1")) + 1.2)));
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const ctx = c.getContext("2d");
+      const stream = c.captureStream(FPS);
+      let stopA = () => {};
+      if (state.amb !== "none") {
+        const dest = getCtx().createMediaStreamDestination();
+        stopA = startAmb(dest);
+        dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+      }
+      const mime = ["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm"].find(m => MediaRecorder.isTypeSupported(m)) || "";
+      const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 4500000 } : undefined);
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      $("btnExport").disabled = true;
+      $("statusMsg").textContent = `جاري تصدير الفيديو (${dur} ثانية)...`;
+      rec.onstop = () => {
+        stopA(); $("btnExport").disabled = false;
+        const ext = mime.includes("mp4") ? "mp4" : "webm";
+        const url = URL.createObjectURL(new Blob(chunks, { type: mime || "video/webm" }));
+        $("expVid").src = url; $("expLink").href = url;
+        $("expLink").download = `arabic_reel_${state.tpl}_1080x1920.${ext}`;
+        $("exportModal").classList.remove("hidden"); $("statusMsg").textContent = "";
+      };
+      rec.start();
+      const t0 = performance.now();
+      const loop = () => {
+        const el = (performance.now() - t0) / 1000;
+        drawCanvas(ctx, W, H, Math.min(1, el / dur));
+        if (el < dur) requestAnimationFrame(loop); else setTimeout(() => rec.stop(), 100);
+      };
+      loop();
+    }
+
+    // Wire events
+    $("btnNews").onclick = () => { state.tpl = "news"; if ($("inBadge").value === "اقتباس مختار") $("inBadge").value = "عاجل"; sync(); };
+    $("btnQuote").onclick = () => { state.tpl = "quote"; if ($("inBadge").value === "عاجل") $("inBadge").value = "اقتباس مختار"; sync(); };
+    document.querySelectorAll("[data-accent]").forEach(b => b.onclick = () => {
+      state.accent = b.dataset.accent;
+      document.querySelectorAll("[data-accent]").forEach(x => x.classList.toggle("active", x === b));
+      sync();
+    });
+    document.querySelectorAll("[data-palette]").forEach(b => b.onclick = () => {
+      state.palette = b.dataset.palette;
+      document.querySelectorAll("[data-palette]").forEach(x => x.classList.toggle("active", x === b));
+      sync();
+    });
+    $("narMale").onclick = () => { state.gender = "male"; $("narMale").classList.add("active"); $("narFemale").classList.remove("active"); pickGender(); };
+    $("narFemale").onclick = () => { state.gender = "female"; $("narFemale").classList.add("active"); $("narMale").classList.remove("active"); pickGender(); };
+    document.querySelectorAll("[data-amb]").forEach(b => b.onclick = () => {
+      state.amb = b.dataset.amb;
+      document.querySelectorAll("[data-amb]").forEach(x => x.classList.toggle("active", x === b));
+      if (state.ambOn) startAmb();
+    });
+    $("inAmbVol").oninput = () => { state.ambVol = parseFloat($("inAmbVol").value); $("ambVolVal").textContent = `${Math.round(state.ambVol*100)}%`; if (state.ambOn) startAmb(); };
+    $("btnTestAmb").onclick = () => { if (state.ambOn) { stopAmb(); return; } if (state.amb === "none") return; state.ambOn = true; $("btnTestAmb").textContent = "إيقاف الخلفية"; startAmb(); };
+    $("inRate").oninput = () => { $("rateVal").textContent = `${parseFloat($("inRate").value).toFixed(2)}×`; sync(); };
+    $("btnCopyHl").onclick = () => { $("inScript").value = $("inHeadline").value; sync(); };
+    $("btnTestVoice").onclick = () => { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const t = ($("inScript").value || $("inHeadline").value).trim(); speechSynthesis.speak(makeUtt(splitAr(t)[0] || t)); };
+    $("btnStopAll").onclick = stopAll;
+    $("btnPlayReel").onclick = playFull;
+    $("btnExitFs").onclick = stopAll;
+    $("btnExport").onclick = exportVid;
+    $("btnPng").onclick = async () => {
+      await document.fonts.ready;
+      const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+      drawCanvas(c.getContext("2d"), 1080, 1920, 0.3);
+      const a = document.createElement("a"); a.download = `arabic_reel_${state.tpl}_1080x1920.png`; a.href = c.toDataURL("image/png"); a.click();
+    };
+    $("closeExport").onclick = () => $("exportModal").classList.add("hidden");
+    ["inBadge","inHeadline","inSummary","inScript","inChannel","inHandle","inTicker","inAuthor","inSafe"].forEach(id => {
+      $(id).addEventListener("input", sync); $(id).addEventListener("change", sync);
+    });
+    $("inBg").onchange = e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      if (state.customBgUrl) URL.revokeObjectURL(state.customBgUrl);
+      state.customBgUrl = URL.createObjectURL(f);
+      state.customIsVideo = f.type.startsWith("video/");
+      $("lblBg").textContent = f.name;
+      sync();
+    };
+    sync();
+  </script>
+</body>
+</html>

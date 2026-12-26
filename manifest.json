@@ -1,0 +1,25 @@
+{
+  "name": "استوديو ريلز العربي",
+  "short_name": "ريلز العربي",
+  "description": "أداة إنشاء مقاطع أخبار واقتباسات عمودية 9:16 بدون حواف سوداء مع معلّق ومعلّقة وخلفيات صوتية غير موسيقية",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./assets/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
